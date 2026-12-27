@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontur: generator krain 3D</title>
+<meta name="description" content="Generuj wyspy i góry z erozją wodną, oglądaj je jako trójwymiarową mapę i pobierz model do druku 3D.">
+<meta property="og:title" content="Kontur: generator krain 3D">
+<meta property="og:description" content="Góry z erozją wodną, mapa 3D z warstwicami i eksport do druku 3D.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23d5e3e6'/><g fill='none' stroke='%23143642' stroke-width='2.4'><path d='M4 20C6 8 14 4 20 6s10 8 7 15-20 10-23-1z'/><path d='M10 18c1-6 5-8 9-7s5 5 3 8-11 5-12-1z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,700;1,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="view"><canvas id="c" tabindex="0" role="img" aria-label="Trójwymiarowa mapa terenu. Strzałki obracają, plus i minus przybliżają."></canvas><div id="labels" aria-hidden="true"></div><div id="bar"><i></i></div><p id="msg" role="status"></p></div>
+<aside>
+  <h1>Kontur</h1>
+  <p id="info"></p>
+  <button id="new" class="main">Losuj krainę</button>
+  <form id="form" autocomplete="off">
+    <label>Ziarno <input type="number" id="seed" min="0" max="999999"></label>
+    <label>Ostre grzbiety <input type="range" id="ridge"></label>
+    <label>Szorstkość <input type="range" id="rough"></label>
+    <label>Erozja <input type="range" id="erosion"></label>
+    <label class="chk"><input type="checkbox" id="island"> Wyspa</label>
+    <hr>
+    <label>Poziom morza <input type="range" id="sea" max="70"></label>
+    <label>Pora dnia <input type="range" id="sun"></label>
+    <label>Kolory <select id="pal"></select></label>
+    <label class="chk"><input type="checkbox" id="lines"> Warstwice co 50 m</label>
+    <label class="chk"><input type="checkbox" id="names"> Nazwy szczytów</label>
+  </form>
+  <div class="acts"><button id="top">Widok z góry</button><button id="share">Kopiuj link</button><button id="png">Obraz PNG</button><button id="stl">Model STL</button></div>
+</aside>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
